@@ -67,4 +67,6 @@ JOIN releases AS r ON d.release_id = r.id
 JOIN projects AS p ON r.project_id = p.id
 JOIN environments AS e ON d.environment_id = e.id
 JOIN users AS u ON d.deployed_by = u.id;
+
+-- usage of the view --
 SELECT * FROM deployment_log WHERE status = 'failed';
