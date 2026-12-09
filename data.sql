@@ -33,12 +33,12 @@ VALUES
 INSERT INTO environments (project_id, name, env_tier)
 VALUES 
 (1, 'production', 'prod'),
-(1, 'dev',        'dev'),
+(1, 'development','dev'),
 (1, 'test',       'test'),
-(2, 'dev',        'dev'),
+(2, 'development','dev'),
 (2, 'staging',    'test'),
 (2, 'production', 'prod'),
-(3, 'dev',        'dev'),
+(3, 'development','dev'),
 (3, 'production', 'prod');
 
 -- releases --
