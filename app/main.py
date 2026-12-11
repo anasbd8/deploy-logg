@@ -5,6 +5,15 @@ from dotenv import load_dotenv
 # Load database credentials from .env
 load_dotenv()
 
+def show_deployments_by_status(cursor, status):
+    # Parameterized query: user input is never part of the SQL string
+    cursor.execute(
+        "SELECT * FROM deployment_log WHERE status = %s", (status,)
+    )
+    for row in cursor.fetchall():
+        print(row)
+
+
 conn = mysql.connector.connect(
     host=os.getenv("DB_HOST"),
     port=int(os.getenv("DB_PORT")),
@@ -14,8 +23,8 @@ conn = mysql.connector.connect(
 )
 
 cursor = conn.cursor()
-cursor.execute("SELECT COUNT(*) FROM users")
-print("Users in database:", cursor.fetchone()[0])
+
+show_deployments_by_status(cursor, "failed")
 
 cursor.close()
 conn.close()
