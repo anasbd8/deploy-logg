@@ -56,9 +56,32 @@ conn = mysql.connector.connect(
 
 cursor = conn.cursor()
 
-show_deployments_by_status(cursor, "failed")
-update_user_email(conn, cursor, 7, "new@example.com")
-delete_user(conn, cursor, 7)
+while True:
+    print("\n1. Show deployments by status")
+    print("2. Add user")
+    print("3. Update user email")
+    print("4. Delete user")
+    print("0. Quit")
+    choice = input("Choose: ")
+
+    if choice == "1":
+        status = input("Status: ")
+        show_deployments_by_status(cursor, status)
+    elif choice == "2":
+        full_name = input("Full name: ")
+        email = input("Email: ")
+        add_user(conn, cursor, full_name, email)
+    elif choice == "3":
+        user_id = int(input("User id: "))
+        new_email = input("New email: ")
+        update_user_email(conn, cursor, user_id, new_email)
+    elif choice == "4":
+        user_id = int(input("User id: "))
+        delete_user(conn, cursor, user_id)
+    elif choice == "0":
+        break
+    else:
+        print("Invalid choice")
 
 
 cursor.close()
