@@ -44,6 +44,35 @@ def delete_user(conn, cursor, user_id):
     print("Rows deleted:", cursor.rowcount)
 
 
+def search_users(cursor, search_term, page, page_size=3):
+    # LIKE search with pagination (LIMIT/OFFSET)
+    offset = (page - 1) * page_size
+    cursor.execute(
+        "SELECT id, full_name, email FROM users "
+        "WHERE full_name LIKE %s "
+        "ORDER BY full_name "
+        "LIMIT %s OFFSET %s",
+        (f"%{search_term}%", page_size, offset)
+    )
+    for row in cursor.fetchall():
+        print(row)
+
+
+def deployment_report(cursor):
+    # Report: JOIN across tables + GROUP BY per project
+    cursor.execute(
+        "SELECT p.name, "
+        "COUNT(d.id) AS total, "
+        "SUM(d.status = 'failed') AS failed "
+        "FROM projects p "
+        "JOIN releases r ON r.project_id = p.id "
+        "JOIN deployments d ON d.release_id = r.id "
+        "GROUP BY p.id, p.name "
+        "ORDER BY total DESC"
+    )
+    for name, total, failed in cursor.fetchall():
+        print(f"{name}: {total} deployments, {failed} failed")
+
 
 
 conn = mysql.connector.connect(
@@ -61,6 +90,8 @@ while True:
     print("2. Add user")
     print("3. Update user email")
     print("4. Delete user")
+    print("5. Search users")
+    print("6. Deployment report")
     print("0. Quit")
     choice = input("Choose: ")
 
@@ -78,6 +109,12 @@ while True:
     elif choice == "4":
         user_id = int(input("User id: "))
         delete_user(conn, cursor, user_id)
+    elif choice == "5":
+        search_term = input("Search: ")
+        page = int(input("Page: "))
+        search_users(cursor, search_term, page)
+    elif choice == "6":
+        deployment_report(cursor)
     elif choice == "0":
         break
     else:
