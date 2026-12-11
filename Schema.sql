@@ -69,3 +69,15 @@ CREATE TABLE deployments (
     FOREIGN KEY (environment_id) REFERENCES environments(id) ON DELETE RESTRICT,
     FOREIGN KEY (deployed_by)    REFERENCES users(id)        ON DELETE RESTRICT
 );
+
+-- VIEW: reusable deployment log with readable names (used by app menu option 1)
+CREATE OR REPLACE VIEW deployment_log AS
+SELECT
+d.id, p.name AS project,
+r.version, e.name AS environment,
+u.full_name, d.status
+FROM deployments AS d
+JOIN releases AS r ON d.release_id = r.id
+JOIN projects AS p ON r.project_id = p.id
+JOIN environments AS e ON d.environment_id = e.id
+JOIN users AS u ON d.deployed_by = u.id;

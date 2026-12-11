@@ -21,7 +21,7 @@ DELETE FROM users
 WHERE id = 6;
 
 -- Fails for user 1: RESTRICT protects deployment history
-WHERE id = 1;
+-- DELETE FROM users WHERE id = 1;
 
 -- FILTER: find projects whose name contains '...'
 SELECT id, name, description
@@ -56,17 +56,7 @@ SELECT status, COUNT(*) AS total
 FROM deployments
 GROUP BY status;
 
--- VIEW: reusable deployment log with readable names --
-CREATE OR REPLACE VIEW deployment_log AS
-SELECT 
-d.id, p.name AS project, 
-r.version, e.name AS environment,
-u.full_name, d.status 
-FROM deployments AS d
-JOIN releases AS r ON d.release_id = r.id
-JOIN projects AS p ON r.project_id = p.id
-JOIN environments AS e ON d.environment_id = e.id
-JOIN users AS u ON d.deployed_by = u.id;
+-- VIEW: deployment_log is created in schema.sql (it is part of the database structure)
 
 -- usage of the view --
 SELECT * FROM deployment_log WHERE status = 'failed';
