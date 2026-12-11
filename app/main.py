@@ -13,7 +13,8 @@ def show_deployments_by_status(cursor, status):
     for row in cursor.fetchall():
         print(row)
 
-def add_user(conn, cursoe, full_name, email):
+
+def add_user(conn, cursor, full_name, email):
     #parametrize INSERT, values are sent separately
     cursor.execute(
         "INSERT INTO users (full_name, email) VALUES (%s, %s)",
@@ -21,6 +22,28 @@ def add_user(conn, cursoe, full_name, email):
     )
     conn.commit()
     print("New user id:", cursor.lastrowid)
+
+
+def update_user_email(conn, cursor, user_id, new_email):
+    #parameterized UPDATE
+    cursor.execute(
+        "UPDATE users SET email = %s WHERE id = %s",
+        (new_email, user_id)
+    )
+    conn.commit()
+    print("Rows updated:", cursor.rowcount)
+
+
+def delete_user(conn, cursor, user_id):
+    #parametrized DELETE
+    cursor.execute(
+        "DELETE FROM users WHERE id = %s",
+        (user_id,)
+    )
+    conn.commit()
+    print("Rows deleted:", cursor.rowcount)
+
+
 
 
 conn = mysql.connector.connect(
@@ -34,7 +57,8 @@ conn = mysql.connector.connect(
 cursor = conn.cursor()
 
 show_deployments_by_status(cursor, "failed")
-add_user(conn, cursor, "Test User", "Test@email.com")
+update_user_email(conn, cursor, 7, "new@example.com")
+delete_user(conn, cursor, 7)
 
 
 cursor.close()
