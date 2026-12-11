@@ -13,6 +13,15 @@ def show_deployments_by_status(cursor, status):
     for row in cursor.fetchall():
         print(row)
 
+def add_user(conn, cursoe, full_name, email):
+    #parametrize INSERT, values are sent separately
+    cursor.execute(
+        "INSERT INTO users (full_name, email) VALUES (%s, %s)",
+        (full_name, email)
+    )
+    conn.commit()
+    print("New user id:", cursor.lastrowid)
+
 
 conn = mysql.connector.connect(
     host=os.getenv("DB_HOST"),
@@ -25,6 +34,8 @@ conn = mysql.connector.connect(
 cursor = conn.cursor()
 
 show_deployments_by_status(cursor, "failed")
+add_user(conn, cursor, "Test User", "Test@email.com")
+
 
 cursor.close()
 conn.close()
