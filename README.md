@@ -66,3 +66,4 @@ Appen visar en meny. Där kan du visa deployments per status, lägga till, ändr
 - `requirements.txt`: Python-paketen som appen behöver.
 - `compose.yaml`: startar MySQL 8 i Docker med inställningarna från `.env`.
 - `database-diagram.png`: ER-diagram.
+- `reflektion.pdf`: kort motivering av arkitektur, normalisering, säkerhet och designval.
