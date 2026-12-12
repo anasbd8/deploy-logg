@@ -95,31 +95,43 @@ while True:
     print("0. Quit")
     choice = input("Choose: ")
 
-    if choice == "1":
-        status = input("Status: ")
-        show_deployments_by_status(cursor, status)
-    elif choice == "2":
-        full_name = input("Full name: ")
-        email = input("Email: ")
-        add_user(conn, cursor, full_name, email)
-    elif choice == "3":
-        user_id = int(input("User id: "))
-        new_email = input("New email: ")
-        update_user_email(conn, cursor, user_id, new_email)
-    elif choice == "4":
-        user_id = int(input("User id: "))
-        delete_user(conn, cursor, user_id)
-    elif choice == "5":
-        search_term = input("Search: ")
-        page = int(input("Page: "))
-        search_users(cursor, search_term, page)
-    elif choice == "6":
-        deployment_report(cursor)
-    elif choice == "0":
-        break
-    else:
-        print("Invalid choice")
+    # Catch errors so the app shows a message instead of crashing
+    try:
+        if choice == "1":
+            status = input("Status: ")
+            show_deployments_by_status(cursor, status)
+        elif choice == "2":
+            full_name = input("Full name: ")
+            email = input("Email: ")
+            add_user(conn, cursor, full_name, email)
+        elif choice == "3":
+            user_id = int(input("User id: "))
+            new_email = input("New email: ")
+            update_user_email(conn, cursor, user_id, new_email)
+        elif choice == "4":
+            user_id = int(input("User id: "))
+            delete_user(conn, cursor, user_id)
+        elif choice == "5":
+            search_term = input("Search: ")
+            page = int(input("Page: "))
+            search_users(cursor, search_term, page)
+        elif choice == "6":
+            deployment_report(cursor)
+        elif choice == "0":
+            break
+        else:
+            print("Invalid choice")
 
+    except ValueError:
+        # e.g. letters typed where a number (id, page) was expected
+        print("Please enter a number.")
+    except mysql.connector.IntegrityError as err:
+        # e.g. duplicate email (UNIQUE) or user with deployments (ON DELETE RESTRICT)
+        conn.rollback()
+        print("Not allowed by the database rules:", err.msg)
+    except mysql.connector.Error as err:
+        conn.rollback()
+        print("Database error:", err.msg)
 
 cursor.close()
 conn.close()
