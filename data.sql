@@ -65,4 +65,3 @@ VALUES
 (5, 5, 2, 'pending', NULL),                   -- Payment API v0.2.0 retry, running
 (6, 7, 5, 'success', '2026-12-08 08:30:00'),  -- Mobile App v2.0.0 -> dev
 (6, 8, 5, 'pending', NULL);                   -- Mobile App v2.0.0 -> prod, running
-

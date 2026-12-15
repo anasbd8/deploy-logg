@@ -98,6 +98,7 @@ while True:
     # Catch errors so the app shows a message instead of crashing
     try:
         if choice == "1":
+            print("Available statuses: pending, success, failed")
             status = input("Status: ")
             show_deployments_by_status(cursor, status)
         elif choice == "2":
